@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The simple graph forbids loop edges, and IsCycle describes genuine simple cycles of length at least three.",
+      "clause": "graphic-circuits",
+      "conclusion": "The equality to p.edgeSet specifies the entire circuit edge set and covers simple cycles of every permitted length.",
+      "definitions": "A closed simple cycle yields exactly a minimal dependent edge set of the graphic matroid, whose independent sets are forests.",
+      "dependencies": "The definition uses Mathlib SimpleGraph.Walk, IsCycle and edgeSet.",
+      "hypotheses": "The target instantiates the graph with the top simple graph on Fin n, which supplies every distinct-endpoint edge.",
+      "nonvacuity": "Three distinct vertices in every admissible graph yield a triangle circuit.",
+      "quantifiers": "Every proposed circuit has an existential starting vertex and a closed walk witness.",
+      "scope_and_credit": "Section 2.1, printed page 5, defines graphic matroid independence by forests and therefore circuits by simple cycles.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty union is permitted here. An empty member of a system violates the singleton-subfamily condition.",
+      "clause": "matroid-cycles",
+      "conclusion": "The witnesses cover C and conversely each union of circuits supplies the needed witnesses.",
+      "definitions": "The elementwise requirement characterizes the union of circuits exactly as in §2.1.",
+      "dependencies": "Depends on IsCircuit, whose edge sets consist of graph edges and exclude diagonal unordered pairs.",
+      "hypotheses": "Each witness is a circuit of the same graph and is contained entirely in the proposed cycle.",
+      "nonvacuity": "Each triangle edge set witnesses its own cycle property, and unions of circuits satisfy the same property.",
+      "quantifiers": "For each edge of C there is a possibly different circuit contained in C that contains that edge.",
+      "scope_and_credit": "Section 2.1, p.5, and Remark 3.4, p.8, support general cycle members, including unions of several circuits.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Finite Sym2 (Fin n) gives finite sets and a finite universe of families. The required cardinality at n=5 is six.",
+      "clause": "corank-and-members",
+      "conclusion": "The first two conjunctions enforce exactly the required size and the universal cycle-member condition.",
+      "definitions": "The graph has choose(n,2) edges and a spanning-tree rank of n−1, so its matroid corank is choose(n−1,2).",
+      "dependencies": "Uses Fin n, Set.ncard, Nat.choose, and IsCycle on the top simple graph.",
+      "hypotheses": "The order condition n≥5 guarantees connectedness and makes the natural subtraction n−1 agree with the integer difference.",
+      "nonvacuity": "Every cone family has exactly choose(n−1,2) distinct triangle edge sets with valid cycle members.",
+      "quantifiers": "Every member of the unordered family F satisfies the cycle condition, and the cardinality is fixed for each n.",
+      "scope_and_credit": "Definition 3.3(1), pp.7–8, the spanning-tree rank in §2.1, and §3.1(3) support the two requirements.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons require a circuit within their member, empty subfamilies are exempt, and edges occurring in several members fail unique membership.",
+      "clause": "unique-union",
+      "conclusion": "A set is dependent precisely when it contains a circuit. The witness D need only be contained in the unique union.",
+      "definitions": "uniqueUnion is {e | ∃! C, C ∈ S ∧ e ∈ C}, so membership counts the exact single occurrence required in Definition 3.1.",
+      "dependencies": "Uses the local uniqueUnion and IsCircuit definitions. Unique existence ranges over selected member sets.",
+      "hypotheses": "The subset and nonempty hypotheses restrict the selection exactly to nonempty subfamilies.",
+      "nonvacuity": "The cone construction in §3.1(3) supplies systems satisfying this condition by finding a circuit among base edges or using a path between leaves.",
+      "quantifiers": "All subsets of F are quantified universally, subject only to nonemptiness, and each must have a circuit witness.",
+      "scope_and_credit": "Definitions 3.1 and 3.3(2), pp.7–8, impose the unique-union dependence condition. Remark 3.2 explains its behavior for more than two sets.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Repeated vertices are excluded, and exchanging u,w produces the same member. At n=5 the family contains six triangles.",
+      "clause": "cone-family",
+      "conclusion": "The comprehension gives all triangles through v, with u and w interchangeable in the resulting edge set.",
+      "definitions": "Sym2.mk denotes the unordered endpoint pair, and the three pairs give the edge set of a triangle through v.",
+      "dependencies": "Uses Fin n, Sym2.mk, the three inequalities and extensional set equality.",
+      "hypotheses": "Completeness ensures all three pairs with distinct endpoints are graph edges, and the displayed inequalities express precisely the permitted choices.",
+      "nonvacuity": "Each chosen vertex has at least four other vertices, so choosing two of them makes an actual triangle.",
+      "quantifiers": "For a chosen v, membership is witnessed by two vertices u,w, both different from v and from each other.",
+      "scope_and_credit": "Section 3.1(3), pp.8–9, constructs a triangle for each base edge, and the paragraph before Question 6.3 explicitly refers to this construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The restriction includes K5 and excludes all smaller orders. Diagonal unordered pairs cannot occur in admissible cycles or cone triangles, by their defining witnesses.",
+      "clause": "classification",
+      "conclusion": "The forward implication is Question 6.3 and the reverse implication is the established cone construction. Distinct vertices v,w are separated by a triangle through v avoiding w. Vertex permutations act transitively on cone vertices, yielding the stated count and symmetry consequence.",
+      "definitions": "IsCycleSystem enforces Definition 3.3 and coneCycleSystem gives the prescribed family. Set equality identifies unordered families on the fixed graph.",
+      "dependencies": "Depends on the preceding five definitions and on the source cone construction for the known direction. IsCycleSystem makes no assumption of cone form.",
+      "hypotheses": "The preceding English statement gives n≥5, and Fin n labels an arbitrary complete graph of that order up to relabelling.",
+      "nonvacuity": "The cone construction gives n distinct actual systems for every admissible n. Page 24 records the K5 classification, leaving the full range as the proof obligation.",
+      "quantifiers": "All natural orders at least five and all unordered edge-set families are quantified universally. The existential cone vertex is inside the biconditional.",
+      "scope_and_credit": "Corry, Dochtermann, McClain, Perkinson and Yi, arXiv:2509.11460v1, §6.1 Question 6.3 p.22. Credit §3.1(3) for existence and §6.4 p.24 for the K5 statement. Question 6.4 concerns general matroids.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc116db1c502b2eb2d0d0e07bc434d0e75b67829e66554bc879a10929eaa9066",
+  "repository": "lean4human/L4H-20261210-042322-1A5C-CorryCompleteGraphConeCycleSystems",
+  "reviewer_operation": "site-review-1UovpaEyXgwmO5yxpnX39m2_7JeVg32VwrlZcukzg8A",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete frozen statement and assumptions were compared with §2.1 p.5, Definitions 3.1 and 3.3 pp.7–8, §3.1(3) pp.8–9, Question 6.3 p.22 and §6.4 p.24 of arXiv:2509.11460v1. The six anchored clauses account for all order and family quantifiers, general cycle members, corank, unique union, dependence, the cone construction, both implications and the counting and symmetry consequence. The source establishes cone existence and records the K5 case, with the general classification remaining the frozen question.",
+  "source_digest": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb",
+  "target_id": "proposition"
+}
