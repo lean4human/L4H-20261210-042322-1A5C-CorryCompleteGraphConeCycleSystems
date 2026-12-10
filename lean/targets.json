@@ -24,6 +24,30 @@
           "value": "该问题询问，对于至少有五个顶点的完全图，施加于每个非空子族的唯一并集条件是否迫使每个环系都由经过某个共同顶点的全部三角形给出。"
         }
       },
+      "review": {
+        "boundary_cases": "The minimum order n=5 requires six members per system. Empty subfamilies are exempt, singleton selections must contain a circuit, and the cone definition excludes repeated vertices.",
+        "correspondence": {
+          "conclusion": "A family meets the cycle system conditions exactly when it equals the cone family of some vertex. Distinct vertices give distinct cone families and vertex permutations act transitively on them.",
+          "correspondence": "Specializing §3.1(3) to the complete base graph of order n−1 yields the cone family in the target. The source proves that these are systems, and the classification question asks whether every system has this form.",
+          "definitions": "The five frozen definitions encode simple-cycle edge sets, unions of circuits, exact single-member unique union, a corank-sized family of cycles with dependence for each nonempty subfamily, and all triangles through a chosen cone vertex.",
+          "hypotheses": "The graph is the complete simple graph of order n≥5. The arbitrary family is unordered, and the three conjunctions impose precisely the cycle system conditions of Definition 3.3.",
+          "reviewer": "site-review-1UovpaEyXgwmO5yxpnX39m2_7JeVg32VwrlZcukzg8A",
+          "scope": "Question 6.3 concerns complete graphs. Question 6.4 addresses general matroid uniqueness, Conjecture 6.2 concerns binary matroids, and Conjecture 6.5 concerns book-graph counts and maxima. The K5 statement is a recorded special case.",
+          "source_statement": "Question 6.3 of arXiv:2509.11460v1, §6.1, p.22 asks whether Kn for n≥5 has only the cone cycle systems described in the preceding paragraph and §3.1(3), and thus one up to symmetry."
+        },
+        "dependencies": "The target imports Mathlib and gives the local graphic definitions through graph walks, edge sets, natural cardinality, unique existence and set equality. The known direction is supported by §3.1(3), with general classification remaining the proof obligation. Elaboration is delegated to the service and repository CI.",
+        "domains": "The positive integer orders at least five are exactly the natural orders quantified here. Fin n labels vertices and Sym2 unordered pairs represent edges. Circuit witnesses exclude diagonal pairs, and the ambient types and family sets are finite.",
+        "evidence": {
+          "audit_sha256": "f00cc487b5333f6639776abde1f1f1d39726c195556dc4c97e4ccf552f2eac2c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc116db1c502b2eb2d0d0e07bc434d0e75b67829e66554bc879a10929eaa9066"
+        },
+        "nonvacuity": "Section 3.1(3) constructs a system at every chosen cone vertex. All allowed n have enough other vertices to form triangles, and different cone vertices give distinct families.",
+        "preparer": "site-publication-d3dfe1d4f21ab794246ffc6078007d33a1d404df",
+        "reviewer": "site-review-1UovpaEyXgwmO5yxpnX39m2_7JeVg32VwrlZcukzg8A",
+        "source_sha256": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb",
+        "target_digest": "71a8e5eb9decab6a02df9df639f2e0a45cfdccfce4c5d3e65f6107ad7190c820"
+      },
       "source": {
         "authors": [
           "Scott Corry",
@@ -38,7 +62,7 @@
         "revision": "d3dfe1d4f21ab794246ffc6078007d33a1d404df",
         "sha256": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "71a8e5eb9decab6a02df9df639f2e0a45cfdccfce4c5d3e65f6107ad7190c820"
     }
   }

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A circuit of the graphic matroid is the edge set of a simple cycle in $K_n$.",
+      "id": "graphic-circuits",
+      "lean_fragment": "∃ (v : V) (p : G.Walk v v), p.IsCycle ∧ C = p.edgeSet",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A matroid cycle is a union of circuits.",
+      "id": "matroid-cycles",
+      "lean_fragment": "∀ e ∈ C, ∃ D, CorryCompleteGraph.IsCircuit G D ∧ e ∈ D ∧ D ⊆ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A cycle system is an unordered family $\\mathcal C$ of matroid cycles of size equal to the corank $\\binom{n}{2}-(n-1)=\\binom{n-1}{2}$.",
+      "id": "corank-and-members",
+      "lean_fragment": "F.ncard = Nat.choose (n - 1) 2 ∧\n    (∀ C ∈ F, CorryCompleteGraph.IsCycle (⊤ : SimpleGraph (Fin n)) C)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every nonempty subfamily $\\mathcal S\\subseteq\\mathcal C$, its unique union, the set of edges in exactly one member of $\\mathcal S$, must contain a circuit.",
+      "id": "unique-union",
+      "lean_fragment": "∀ S ⊆ F, S.Nonempty →\n      ∃ D, CorryCompleteGraph.IsCircuit (⊤ : SimpleGraph (Fin n)) D ∧\n        D ⊆ CorryCompleteGraph.uniqueUnion S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\mathcal C_v=\\bigl\\{\\{vu,uw,wv\\}:u,w\\in V(K_n)\\setminus\\{v\\},\\ u\\ne w\\bigr\\}.$$\n\nHere $xy$ is the unordered edge with endpoints $x$ and $y$.",
+      "id": "cone-family",
+      "lean_fragment": "{C | ∃ u w : Fin n, u ≠ v ∧ w ≠ v ∧ u ≠ w ∧\n    C = {Sym2.mk (v, u), Sym2.mk (u, w), Sym2.mk (w, v)}}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that for every such $n$ and every unordered family $\\mathcal C$ of edge sets of $K_n$, the family $\\mathcal C$ is a cycle system of the graphic matroid of $K_n$ if and only if $\\mathcal C=\\mathcal C_v$ for some vertex $v$? A positive answer gives exactly $n$ cycle systems on the fixed graph and one orbit under vertex permutations.",
+      "id": "classification",
+      "lean_fragment": "∀ n : ℕ, 5 ≤ n → ∀ F : Set (Set (Sym2 (Fin n))),\n    CorryCompleteGraph.IsCycleSystem F ↔ ∃ v : Fin n, F = CorryCompleteGraph.coneCycleSystem v",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d3dfe1d4f21ab794246ffc6078007d33a1d404df",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition specifies the entire classification of unordered families on complete graphs of every order at least five, including the established cone direction and the proposed converse. If true it gives one symmetry orbit and exactly as many systems as vertices.",
+      "credit": "Scott Corry, Anton Dochtermann, Solís McClain, David Perkinson and Lixing Yi pose Question 6.3 in arXiv:2509.11460v1, 14 September 2025, page 22. Their §3.1(3) establishes cone-system existence and §6.4 records the K5 classification. The fixed evidence leaves the general question unresolved.",
+      "motivation": "Cycle systems encode overlap constraints on matroid cycles. Every complete graph admits a system of triangles through each chosen vertex. The question asks whether these exhaust the systems when the number of vertices is at least five.",
+      "statement": "For an integer $n\\ge 5$, let $K_n$ be the complete simple graph on $n$ vertices. For each $v\\in V(K_n)$, let $\\mathcal C_v$ be the family of edge sets of all triangles through $v$.\n\n$$\\mathcal C_v=\\bigl\\{\\{vu,uw,wv\\}:u,w\\in V(K_n)\\setminus\\{v\\},\\ u\\ne w\\bigr\\}.$$\n\nHere $xy$ is the unordered edge with endpoints $x$ and $y$. Is it true that for every such $n$ and every unordered family $\\mathcal C$ of edge sets of $K_n$, the family $\\mathcal C$ is a cycle system of the graphic matroid of $K_n$ if and only if $\\mathcal C=\\mathcal C_v$ for some vertex $v$? A positive answer gives exactly $n$ cycle systems on the fixed graph and one orbit under vertex permutations.",
+      "title": "Corry et al.’s Question 6.3 on cycle systems of complete graphs"
+    },
+    "zh": {
+      "contribution": "冻结命题完整刻画所有至少有五个顶点的完全图上的无序边集族是否为环系，包含已知的锥构造方向及原题所求的逆向分类。命题若成立，环系数等于顶点数，顶点置换下恰有一个轨道。",
+      "credit": "Scott Corry、Anton Dochtermann、Solís McClain、David Perkinson 和 Lixing Yi 在 2025 年 9 月 14 日的 arXiv:2509.11460v1 第 22 页提出问题 6.3。原文第 3.1 节例 (3) 已证锥构造，第 6.4 节第 24 页记载五顶点情形。固定证据尚缺一般分类的完整解答。",
+      "motivation": "环系由拟阵回路的并集构成，并须满足各非空子族唯一并集的条件。完全图的每个顶点均给出一个锥环系，原题询问至少有五个顶点时是否穷尽所有环系。",
+      "statement": "设 $n\\ge 5$ 为整数，$K_n$ 为有 $n$ 个顶点的完全简单图。对每个 $v\\in V(K_n)$，令 $\\mathcal C_v$ 为所有经过 $v$ 的三角形的边集组成的族。\n\n$$\\mathcal C_v=\\bigl\\{\\{vu,uw,wv\\}:u,w\\in V(K_n)\\setminus\\{v\\},\\ u\\ne w\\bigr\\}.$$\n\n其中 $xy$ 表示端点为 $x$ 与 $y$ 的无向边。是否对每个这样的 $n$ 和 $K_n$ 的任意无序边集族 $\\mathcal C$，$\\mathcal C$ 是 $K_n$ 的图拟阵的环系，当且仅当存在顶点 $v$ 使 $\\mathcal C=\\mathcal C_v$？若断言成立，则给定的 $K_n$ 恰有 $n$ 个环系，并且它们在顶点置换下构成一个轨道。",
+      "title": "Corry 等人的问题 6.3（完全图的环系）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-042322-1A5C-CorryCompleteGraphConeCycleSystems",
+  "review_scope": {
+    "boundary_cases": "The minimum order n=5 requires six members per system. Empty subfamilies are exempt, singleton selections must contain a circuit, and the cone definition excludes repeated vertices.",
+    "correspondence": {
+      "conclusion": "A family meets the cycle system conditions exactly when it equals the cone family of some vertex. Distinct vertices give distinct cone families and vertex permutations act transitively on them.",
+      "correspondence": "Specializing §3.1(3) to the complete base graph of order n−1 yields the cone family in the target. The source proves that these are systems, and the classification question asks whether every system has this form.",
+      "definitions": "The five frozen definitions encode simple-cycle edge sets, unions of circuits, exact single-member unique union, a corank-sized family of cycles with dependence for each nonempty subfamily, and all triangles through a chosen cone vertex.",
+      "hypotheses": "The graph is the complete simple graph of order n≥5. The arbitrary family is unordered, and the three conjunctions impose precisely the cycle system conditions of Definition 3.3.",
+      "reviewer": "site-review-1UovpaEyXgwmO5yxpnX39m2_7JeVg32VwrlZcukzg8A",
+      "scope": "Question 6.3 concerns complete graphs. Question 6.4 addresses general matroid uniqueness, Conjecture 6.2 concerns binary matroids, and Conjecture 6.5 concerns book-graph counts and maxima. The K5 statement is a recorded special case.",
+      "source_statement": "Question 6.3 of arXiv:2509.11460v1, §6.1, p.22 asks whether Kn for n≥5 has only the cone cycle systems described in the preceding paragraph and §3.1(3), and thus one up to symmetry."
+    },
+    "dependencies": "The target imports Mathlib and gives the local graphic definitions through graph walks, edge sets, natural cardinality, unique existence and set equality. The known direction is supported by §3.1(3), with general classification remaining the proof obligation. Elaboration is delegated to the service and repository CI.",
+    "domains": "The positive integer orders at least five are exactly the natural orders quantified here. Fin n labels vertices and Sym2 unordered pairs represent edges. Circuit witnesses exclude diagonal pairs, and the ambient types and family sets are finite.",
+    "nonvacuity": "Section 3.1(3) constructs a system at every chosen cone vertex. All allowed n have enough other vertices to form triangles, and different cone vertices give distinct families.",
+    "preparer": "site-publication-d3dfe1d4f21ab794246ffc6078007d33a1d404df",
+    "reviewer": "site-review-1UovpaEyXgwmO5yxpnX39m2_7JeVg32VwrlZcukzg8A",
+    "source_sha256": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb",
+    "target_digest": "71a8e5eb9decab6a02df9df639f2e0a45cfdccfce4c5d3e65f6107ad7190c820"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Scott Corry",
+      "Anton Dochtermann",
+      "Solís McClain",
+      "David Perkinson",
+      "Lixing Yi"
+    ],
+    "locator": "§6.1, Question 6.3, p. 22 (printed and PDF page).",
+    "path": "README.md",
+    "prior_credit": "The authors prove that every cone vertex gives a cycle system in §3.1 (3) and record the classification for K5 in §6.4.",
+    "revision": "d3dfe1d4f21ab794246ffc6078007d33a1d404df",
+    "sha256": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb"
+  },
+  "source_digest": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb",
+  "sources": {
+    "README.md": {
+      "sha256": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- A circuit of the graphic matroid is the edge set of a simple cycle. -/\ndef CorryCompleteGraph.IsCircuit {V : Type} (G : SimpleGraph V)\n    (C : Set (Sym2 V)) : Prop :=\n  ∃ (v : V) (p : G.Walk v v), p.IsCycle ∧ C = p.edgeSet\n\n/-- A cycle of the matroid is a union of circuits. -/\ndef CorryCompleteGraph.IsCycle {V : Type} (G : SimpleGraph V)\n    (C : Set (Sym2 V)) : Prop :=\n  ∀ e ∈ C, ∃ D, CorryCompleteGraph.IsCircuit G D ∧ e ∈ D ∧ D ⊆ C\n\n/-- The edges belonging to exactly one member of the family. -/\ndef CorryCompleteGraph.uniqueUnion {V : Type} (S : Set (Set (Sym2 V))) : Set (Sym2 V) :=\n  {e | ∃! C, C ∈ S ∧ e ∈ C}\n\n/-- The size is the corank of the graphic matroid of the complete graph. -/\ndef CorryCompleteGraph.IsCycleSystem {n : ℕ} (F : Set (Set (Sym2 (Fin n)))) : Prop :=\n  F.ncard = Nat.choose (n - 1) 2 ∧\n    (∀ C ∈ F, CorryCompleteGraph.IsCycle (⊤ : SimpleGraph (Fin n)) C) ∧\n    (∀ S ⊆ F, S.Nonempty →\n      ∃ D, CorryCompleteGraph.IsCircuit (⊤ : SimpleGraph (Fin n)) D ∧\n        D ⊆ CorryCompleteGraph.uniqueUnion S)\n\n/-- The family of edge sets of all triangles through the chosen vertex. -/\ndef CorryCompleteGraph.coneCycleSystem {n : ℕ} (v : Fin n) : Set (Set (Sym2 (Fin n))) :=\n  {C | ∃ u w : Fin n, u ≠ v ∧ w ≠ v ∧ u ≠ w ∧\n    C = {Sym2.mk (v, u), Sym2.mk (u, w), Sym2.mk (w, v)}}\n\n/-- Corry et al., Question 6.3. Classification on the given complete graph. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 5 ≤ n → ∀ F : Set (Set (Sym2 (Fin n))),\n    CorryCompleteGraph.IsCycleSystem F ↔ ∃ v : Fin n, F = CorryCompleteGraph.coneCycleSystem v\n",
+    "state": "preparing",
+    "target_digest": "71a8e5eb9decab6a02df9df639f2e0a45cfdccfce4c5d3e65f6107ad7190c820"
+  },
+  "target_id": "proposition"
+}
