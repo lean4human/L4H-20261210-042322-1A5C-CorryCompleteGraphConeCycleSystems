@@ -35,11 +35,11 @@
         "locator": "§6.1, Question 6.3, p. 22 (printed and PDF page).",
         "path": "README.md",
         "prior_credit": "The authors prove that every cone vertex gives a cycle system in §3.1 (3) and record the classification for K5 in §6.4.",
-        "revision": "d3dfe1d4f21ab794246ffc6078007d33a1d404df",
-        "sha256": "8a7a94660b454ba8a85124d5913169f7a3065415486602ac48a6a26e90c8a1bb"
+        "revision": "3fc1567326680ce062654fe47b9c7e3e67067ae4",
+        "sha256": "e0a4a9cf27519443abed40189eea3dca8ae61a2255c9474ebd034b164f0614bd"
       },
       "state": "preparing",
-      "target_digest": "71a8e5eb9decab6a02df9df639f2e0a45cfdccfce4c5d3e65f6107ad7190c820"
+      "target_digest": "dab8b478990a0a0f0a8839c1a17372624cc11f0ed1ad4a212d24fe6ace9c5da2"
     }
   }
 }
