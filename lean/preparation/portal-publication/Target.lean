@@ -25,7 +25,7 @@ def CorryCompleteGraph.IsCycleSystem {n : ℕ} (F : Set (Set (Sym2 (Fin n)))) : 
 /-- The family of edge sets of all triangles through the chosen vertex. -/
 def CorryCompleteGraph.coneCycleSystem {n : ℕ} (v : Fin n) : Set (Set (Sym2 (Fin n))) :=
   {C | ∃ u w : Fin n, u ≠ v ∧ w ≠ v ∧ u ≠ w ∧
-    C = {Sym2.mk (v, u), Sym2.mk (u, w), Sym2.mk (w, v)}}
+    C = {Sym2.mk v u, Sym2.mk u w, Sym2.mk w v}}
 
 /-- Corry et al., Question 6.3. Classification on the given complete graph. -/
 def wishpool_target_prop : Prop :=
